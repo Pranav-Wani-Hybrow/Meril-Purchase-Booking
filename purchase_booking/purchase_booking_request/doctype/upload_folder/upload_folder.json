@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-07-24 17:12:27.147203",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "pdf_name",
+  "attach_pdf"
+ ],
+ "fields": [
+  {
+   "fieldname": "pdf_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "PDF Name"
+  },
+  {
+   "fieldname": "attach_pdf",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attach PDF"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-07-24 17:15:26.411907",
+ "modified_by": "Administrator",
+ "module": "Purchase Booking Request",
+ "name": "Upload Folder",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

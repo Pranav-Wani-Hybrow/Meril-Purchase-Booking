@@ -1,0 +1,134 @@
+frappe.ui.form.on("Purchase Booking Request", {
+    refresh: function(frm) {
+        if (frm.doc.upload_file && !frm.is_new()) {
+            frm.add_custom_button(__('Scan File'), function() {
+                if (frm.is_dirty()) {
+                    frappe.msgprint({
+                        title: __('Save Required'),
+                        message: __('Please save the document before scanning the file.'),
+                        indicator: 'orange'
+                    });
+                    return;
+                }
+
+                // Show progress bar with a small delay to ensure rendering
+                frappe.show_progress(__('Processing OCR'), 0, 100);
+                setTimeout(() => {
+                    frappe.call({
+                        method: 'purchase_booking.api.purchase_booking_request_api.send_file_to_external_api',
+                        args: { docname: frm.doc.name },
+                        callback: function(r) {
+                            if (r.message && r.message.status === 'error') {
+                                frappe.hide_progress();
+                                frappe.msgprint({
+                                    title: __('OCR Processing Error'),
+                                    message: r.message.message,
+                                    indicator: 'red'
+                                });
+                                return;
+                            }
+
+                            let last_modified = frm.doc.modified;
+                            let poll_attempts = 0;
+                            const max_attempts = 24;
+                            let poll_interval = setInterval(function() {
+                                poll_attempts++;
+                                frappe.call({
+                                    method: 'purchase_booking.api.purchase_booking_request_api.get_document_data',
+                                    args: { docname: frm.doc.name },
+                                    callback: function(resp) {
+                                        if (resp.message && resp.message.status === 'success') {
+                                            let data = resp.message.data;
+                                            if (data.modified !== last_modified) {
+                                                // Update fields and child table
+                                                Object.keys(data).forEach(key => {
+                                                    if (key !== 'purchase_booking_tax_details' && key !== 'modified' && data[key]) {
+                                                        frm.set_value(key, data[key]);
+                                                    }
+                                                });
+                                                if (data.purchase_booking_tax_details?.length > 0) {
+                                                    frm.clear_table('purchase_booking_tax_details');
+                                                    data.purchase_booking_tax_details.forEach(row => {
+                                                        let child = frm.add_child('purchase_booking_tax_details');
+                                                        child.tax_account = row.tax_account;
+                                                        child.amount = row.amount;
+                                                    });
+                                                    frm.refresh_field('purchase_booking_tax_details');
+                                                }
+
+                                                // Reload to sync with server
+                                                frm.reload_doc().then(() => {
+                                                    clearInterval(poll_interval);
+                                                    frappe.hide_progress();
+                                                    frappe.msgprint({
+                                                        title: __('OCR Processing Complete'),
+                                                        message: __('OCR data has been extracted successfully .'),
+                                                        indicator: 'green'
+                                                    });
+                                                });
+                                            } else if (poll_attempts >= max_attempts) {
+                                                clearInterval(poll_interval);
+                                                frappe.hide_progress();
+                                                frappe.msgprint({
+                                                    title: __('OCR Processing Timeout'),
+                                                    message: __('OCR processing took too long. Please try again.'),
+                                                    indicator: 'orange'
+                                                });
+                                            }
+                                        } else {
+                                            clearInterval(poll_interval);
+                                            frappe.hide_progress();
+                                            frappe.msgprint({
+                                                title: __('OCR Polling Error'),
+                                                message: __('Failed to fetch data. Please refresh the page.'),
+                                                indicator: 'red'
+                                            });
+                                        }
+                                    },
+                                    error: function() {
+                                        clearInterval(poll_interval);
+                                        frappe.hide_progress();
+                                        frappe.msgprint({
+                                            title: __('OCR Polling Error'),
+                                            message: __('Failed to fetch data. Please refresh the page.'),
+                                            indicator: 'red'
+                                        });
+                                    }
+                                });
+                            }, 5000);
+                        },
+                        error: function() {
+                            frappe.hide_progress();
+                            frappe.msgprint({
+                                title: __('OCR Processing Error'),
+                                message: __('Failed to initiate OCR. Please try again or contact support.'),
+                                indicator: 'red'
+                            });
+                        }
+                    });
+                }, 500); // 500ms delay to allow progress bar to render
+            }).addClass('btn-primary');
+        }
+    },
+    upload_file: function(frm) {
+        frm.refresh();
+        if (frm.doc.upload_file) show_preview(frm);
+    },
+    onload: function(frm) {
+        if (frm.doc.upload_file) show_preview(frm);
+    }
+});
+
+function show_preview(frm) {
+    const file_url = frm.doc.upload_file;
+    if (!file_url) {
+        frm.fields_dict.preview_html.$wrapper.html('');
+        return;
+    }
+    const lower_url = file_url.toLowerCase();
+    frm.fields_dict.preview_html.$wrapper.html(
+        lower_url.endsWith('.pdf') ? `<iframe src="${file_url}" width="100%" height="400px" style="border:none;"></iframe>` :
+        lower_url.match(/\.(jpg|jpeg|png|gif|webp)$/) ? `<img src="${file_url}" width="100%" style="max-height:400px;">` :
+        `<p>Preview not available for this file type.</p>`
+    );
+}

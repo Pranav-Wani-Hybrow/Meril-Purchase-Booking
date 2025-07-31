@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "11-.######",
+ "creation": "2025-07-22 19:08:55.445420",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_qg9e",
+  "upload_file",
+  "sap_id_section",
+  "vendor_name",
+  "column_break_eopa",
+  "document_number",
+  "section_break_zukl",
+  "vendor_id",
+  "invoice_no",
+  "invoice_date",
+  "company_code",
+  "company",
+  "posting_date",
+  "cross_cc_no",
+  "reference",
+  "period",
+  "amount",
+  "column_break_nunz",
+  "preview_html",
+  "document_type",
+  "sgl_ind",
+  "busplacesectn",
+  "tax_amount",
+  "section_break_mlcn",
+  "remark",
+  "section_break_uhrq",
+  "purchase_booking_tax_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_qg9e",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "upload_file",
+   "fieldtype": "Attach",
+   "label": "Upload File"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "File Preview",
+   "max_height": "1000rem"
+  },
+  {
+   "fieldname": "section_break_zukl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "vendor_id",
+   "fieldtype": "Data",
+   "label": "Vendor ID"
+  },
+  {
+   "fieldname": "sgl_ind",
+   "fieldtype": "Data",
+   "label": "SGL Ind"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "label": "Document Type",
+   "options": "\nVendor Invoice\nTax Invoice"
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "Tax Amount"
+  },
+  {
+   "fieldname": "column_break_nunz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "cross_cc_no",
+   "fieldtype": "Data",
+   "label": "Cross CC No."
+  },
+  {
+   "fieldname": "busplacesectn",
+   "fieldtype": "Data",
+   "label": "Bus.place/sectn"
+  },
+  {
+   "default": "2000 Meril Life Science Pvt L Vapi",
+   "fieldname": "company_code",
+   "fieldtype": "Data",
+   "label": "Company Code"
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date"
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Int",
+   "label": "Period"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "section_break_uhrq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_bulk_edit": 1,
+   "fieldname": "purchase_booking_tax_details",
+   "fieldtype": "Table",
+   "label": "Purchase Booking Tax Details",
+   "options": "Tax Details"
+  },
+  {
+   "fieldname": "sap_id_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_eopa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_mlcn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark"
+  },
+  {
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor Name"
+  },
+  {
+   "depends_on": "eval:doc.workflow_state==\"Proceed For Booking\" || doc.workflow_state==\"Booked\" || doc.workflow_state==\"Booking Approved\"",
+   "fieldname": "document_number",
+   "fieldtype": "Data",
+   "label": "Document Number"
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "label": "Invoice No."
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-07-31 15:57:14.901468",
+ "modified_by": "Administrator",
+ "module": "Purchase Booking Request",
+ "name": "Purchase Booking Request",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

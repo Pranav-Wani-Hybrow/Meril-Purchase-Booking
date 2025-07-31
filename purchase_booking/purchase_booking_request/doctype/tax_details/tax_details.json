@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-07-22 22:20:22.614040",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tax_account",
+  "column_break_dqqi",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "tax_account",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tax Account"
+  },
+  {
+   "fieldname": "column_break_dqqi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-07-22 22:26:47.451408",
+ "modified_by": "Administrator",
+ "module": "Purchase Booking Request",
+ "name": "Tax Details",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
