@@ -2,6 +2,8 @@ import frappe
 from frappe.model.document import Document
 from datetime import datetime
 
+from frappe.utils import formatdate
+
 class PurchaseBookingRequest(Document):
     def validate(self):
         # Check if workflow state changed
@@ -18,6 +20,24 @@ class PurchaseBookingRequest(Document):
 
             if self.workflow_state == "Booking Approved":
                 self.close_related_todos()
+                if self.upload_file:
+                    file_record = frappe.get_all(
+                    "File",
+                    filters = {"file_url": self.upload_file},
+                    fields  = ["name", "file_name"],
+                    limit   = 1
+                )
+                if file_record:
+                    old_name = file_record[0]["name"]
+                    # build your “pretty” name, including the original extension
+                    ext = file_record[0]["file_name"].rsplit(".", 1)[-1]
+                    new_name = f"{self.document_number} - {formatdate(self.posting_date)} - {self.vendor_name}.{ext}"
+
+                    # 2. Rename the File document (this updates all links, too)
+                    frappe.rename_doc("File", old_name, new_name, force = True, merge = False)
+                    file_doc = frappe.get_doc("File", new_name)
+                    file_doc.file_name = new_name
+                    file_doc.save(ignore_permissions=True)
 
     def auto_assign_booker(self):
         # Avoid duplicate ToDo

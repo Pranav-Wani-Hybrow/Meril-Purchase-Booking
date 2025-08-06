@@ -61,11 +61,11 @@ def create_pbr_entries(docname):
             if not frappe.db.exists("Purchase Booking Request", {"attach_pdf": row.attach_pdf}):
                 new_pbr = frappe.new_doc("Purchase Booking Request")
                 new_pbr.upload_file = row.attach_pdf
-                new_pbr.vendor_id = "DEFAULT"
-                new_pbr.amount = 0
-                new_pbr.company_code = "Default Company"
+                # new_pbr.vendor_id = "DEFAULT"
+                # new_pbr.amount = 0
+                # new_pbr.company_code = "Default Company"
                 new_pbr.workflow_state = "Open"
-                new_pbr.attach_pdf = row.attach_pdf
+                # new_pbr.attach_pdf = row.attach_pdf
                 new_pbr.insert(ignore_permissions=True)
 
                 row.is_processed = 1

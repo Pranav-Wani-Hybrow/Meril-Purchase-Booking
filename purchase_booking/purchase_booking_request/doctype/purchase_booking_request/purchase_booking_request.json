@@ -23,10 +23,10 @@
   "reference",
   "period",
   "amount",
+  "sgl_ind",
+  "document_type",
   "column_break_nunz",
   "preview_html",
-  "document_type",
-  "sgl_ind",
   "busplacesectn",
   "tax_amount",
   "section_break_mlcn",
@@ -100,7 +100,6 @@
    "label": "Bus.place/sectn"
   },
   {
-   "default": "2000 Meril Life Science Pvt L Vapi",
    "fieldname": "company_code",
    "fieldtype": "Data",
    "label": "Company Code"
@@ -174,7 +173,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-31 15:57:14.901468",
+ "modified": "2025-08-05 18:22:13.226663",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",

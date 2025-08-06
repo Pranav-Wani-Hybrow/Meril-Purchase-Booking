@@ -148,6 +148,13 @@ doctype_list_js = {
 # 	}
 # }
 
+doc_events = {
+    "Communication": {
+        "on_update": "purchase_booking.api.communication_events.on_communication_update"
+    }
+}
+
+
 # Scheduled Tasks
 # ---------------
 
