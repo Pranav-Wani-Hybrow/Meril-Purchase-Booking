@@ -10,6 +10,9 @@ class PurchaseBookingRequest(Document):
         old_doc = self.get_doc_before_save()
         previous_state = old_doc.workflow_state if old_doc else None
 
+        if not self.document_number:
+            frappe.throw("Document Number is required.")
+
         # Only trigger logic when workflow state actually changes
         if self.workflow_state != previous_state:
             if self.workflow_state == "Proceed For Booking":
