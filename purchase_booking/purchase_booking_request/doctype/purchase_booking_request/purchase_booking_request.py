@@ -6,14 +6,13 @@ from frappe.utils import formatdate
 
 class PurchaseBookingRequest(Document):
     def validate(self):
-        # Check if workflow state changed
         old_doc = self.get_doc_before_save()
         previous_state = old_doc.workflow_state if old_doc else None
 
-        if not self.document_number:
-            frappe.throw("Document Number is required.")
+        if self.workflow_state == "Booked": 
+            if not self.document_number:
+                frappe.throw("Document Number is required.")
 
-        # Only trigger logic when workflow state actually changes
         if self.workflow_state != previous_state:
             if self.workflow_state == "Proceed For Booking":
                 self.auto_assign_booker()
@@ -32,11 +31,9 @@ class PurchaseBookingRequest(Document):
                 )
                 if file_record:
                     old_name = file_record[0]["name"]
-                    # build your “pretty” name, including the original extension
                     ext = file_record[0]["file_name"].rsplit(".", 1)[-1]
                     new_name = f"{self.document_number} - {formatdate(self.posting_date)} - {self.vendor_name}.{ext}"
 
-                    # 2. Rename the File document (this updates all links, too)
                     frappe.rename_doc("File", old_name, new_name, force = True, merge = False)
                     file_doc = frappe.get_doc("File", new_name)
                     file_doc.file_name = new_name
