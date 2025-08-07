@@ -154,6 +154,8 @@ doc_events = {
     }
 }
 
+fixtures = ["Workflow", "Email Account", "Email Domain"]
+
 
 # Scheduled Tasks
 # ---------------

@@ -168,7 +168,7 @@ function show_preview(frm) {
 //             // ⏳ Wait for Frappe's internal auto-save to finish
 //             setTimeout(() => {
 //                 if (!frm.is_new()) {
-//                     trigger_ocr_scan(frm); // 🟢 Auto-trigger scan after upload
+//                     trigger_ocr_scan(frm);
 //                 } else {
 //                     // Fallback in case auto-save didn’t happen
 //                     frm.save().then(() => {
