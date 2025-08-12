@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "11-.######",
+ "autoname": "format:{custom_abbr}-2025-26-{#######}",
  "creation": "2025-07-22 19:08:55.445420",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -13,11 +13,11 @@
   "column_break_eopa",
   "document_number",
   "section_break_zukl",
+  "company",
   "vendor_id",
   "invoice_no",
   "invoice_date",
   "company_code",
-  "company",
   "posting_date",
   "cross_cc_no",
   "reference",
@@ -25,6 +25,7 @@
   "amount",
   "sgl_ind",
   "document_type",
+  "custom_abbr",
   "column_break_nunz",
   "preview_html",
   "busplacesectn",
@@ -168,16 +169,22 @@
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company"
+  },
+  {
+   "fetch_from": "company.abbr",
+   "fieldname": "custom_abbr",
+   "fieldtype": "Data",
+   "label": "Abbr"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-05 18:22:13.226663",
+ "modified": "2025-08-11 23:22:39.095612",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

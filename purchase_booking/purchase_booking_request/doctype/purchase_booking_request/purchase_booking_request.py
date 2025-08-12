@@ -8,6 +8,9 @@ class PurchaseBookingRequest(Document):
     def validate(self):
         old_doc = self.get_doc_before_save()
         previous_state = old_doc.workflow_state if old_doc else None
+        
+        if not self.company:
+            frappe.throw("Please select a Company")
 
         if self.workflow_state == "Booked": 
             if not self.document_number:
