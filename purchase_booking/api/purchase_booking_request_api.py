@@ -80,7 +80,8 @@ def send_file_to_external_api(docname):
 
         filename = os.path.basename(file_path)
         external_api_url = "http://10.10.2.69:8001/parse_invoices"
-        api_key = frappe.get_site_config().get("ocr_api_key")
+        # api_key = frappe.get_site_config().get("ocr_api_key")
+		api_key = "invoice-parser-2025-secure-key"
         if not api_key:
             return {"status": "error", "message": "OCR API key not configured"}
 
