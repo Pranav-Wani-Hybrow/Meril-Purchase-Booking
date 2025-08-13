@@ -1,6 +1,6 @@
 frappe.ui.form.on("Purchase Booking Request", {
     refresh: function(frm) {
-        if (frm.doc.upload_file && !frm.is_new()) {
+        if (frm.doc.upload_file && !frm.is_new() && frm.doc.workflow_state === "Open") {
             frm.add_custom_button(__('Scan File'), function() {
                 if (frm.is_dirty()) {
                     frappe.msgprint({
@@ -11,7 +11,7 @@ frappe.ui.form.on("Purchase Booking Request", {
                     return;
                 }
 
-                // Show progress bar with a small delay to ensure rendering
+
                 frappe.show_progress(__('Processing OCR'), 0, 100);
                 setTimeout(() => {
                     frappe.call({
@@ -140,7 +140,7 @@ function show_preview(frm) {
 
 
 
-// Uncomment this below code if you want to use the OCR functionality
+// Uncomment this below code if you want to use the automated OCR functionality
 
 
 

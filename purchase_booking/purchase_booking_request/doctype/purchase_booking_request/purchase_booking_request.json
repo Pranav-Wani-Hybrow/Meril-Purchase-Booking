@@ -8,14 +8,22 @@
  "field_order": [
   "section_break_qg9e",
   "upload_file",
-  "sap_id_section",
+  "section_break_quqr",
+  "vendor_code",
+  "gstin__uin",
+  "column_break_ohka",
   "vendor_name",
+  "gst_category",
+  "column_break_whii",
+  "mobile_number",
+  "pan",
+  "column_break_ogre",
+  "email_acc",
+  "sap_id_section",
+  "company",
   "column_break_eopa",
   "document_number",
   "section_break_zukl",
-  "company",
-  "vendor_id",
-  "invoice_no",
   "invoice_date",
   "company_code",
   "posting_date",
@@ -26,10 +34,10 @@
   "sgl_ind",
   "document_type",
   "custom_abbr",
+  "tax_amount",
+  "busplacesectn",
   "column_break_nunz",
   "preview_html",
-  "busplacesectn",
-  "tax_amount",
   "section_break_mlcn",
   "remark",
   "section_break_uhrq",
@@ -54,11 +62,6 @@
   {
    "fieldname": "section_break_zukl",
    "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "vendor_id",
-   "fieldtype": "Data",
-   "label": "Vendor ID"
   },
   {
    "fieldname": "sgl_ind",
@@ -149,6 +152,7 @@
    "label": "Remark"
   },
   {
+   "fetch_from": "vendor_code.supplier_name",
    "fieldname": "vendor_name",
    "fieldtype": "Data",
    "label": "Vendor Name"
@@ -158,11 +162,6 @@
    "fieldname": "document_number",
    "fieldtype": "Data",
    "label": "Document Number"
-  },
-  {
-   "fieldname": "invoice_no",
-   "fieldtype": "Data",
-   "label": "Invoice No."
   },
   {
    "fieldname": "company",
@@ -175,12 +174,65 @@
    "fieldname": "custom_abbr",
    "fieldtype": "Data",
    "label": "Abbr"
+  },
+  {
+   "fieldname": "section_break_quqr",
+   "fieldtype": "Section Break",
+   "label": "Vendor Details"
+  },
+  {
+   "fieldname": "vendor_code",
+   "fieldtype": "Link",
+   "label": "Vendor Code",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "column_break_ohka",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_whii",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ogre",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "vendor_code.mobile_no",
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile Number"
+  },
+  {
+   "fetch_from": "vendor_code.email_id",
+   "fieldname": "email_acc",
+   "fieldtype": "Data",
+   "label": "Email Acc"
+  },
+  {
+   "fetch_from": "vendor_code.custom_gstin__uin",
+   "fieldname": "gstin__uin",
+   "fieldtype": "Data",
+   "label": "GSTIN / UIN"
+  },
+  {
+   "fetch_from": "vendor_code.custom_gst_category",
+   "fieldname": "gst_category",
+   "fieldtype": "Data",
+   "label": "GST Category"
+  },
+  {
+   "fetch_from": "vendor_code.custom_pan",
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "label": "PAN"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-11 23:22:39.095612",
+ "modified": "2025-08-12 16:23:14.093340",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
