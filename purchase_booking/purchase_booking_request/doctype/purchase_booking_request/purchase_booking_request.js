@@ -129,12 +129,13 @@ function show_preview(frm) {
     const lower_url = file_url.toLowerCase();
     frm.fields_dict.preview_html.$wrapper.html(
         lower_url.endsWith('.pdf') 
-            ? `<iframe src="${file_url}" width="300%" height="700px" style="border:none;"></iframe>` 
+            ? `<iframe src="${file_url}" width="100%" height="700px" style="border:none;"></iframe>` 
             : lower_url.match(/\.(jpg|jpeg|png|gif|webp)$/) 
-                ? `<img src="${file_url}" width="100%" style="max-height:600px;">` 
+                ? `<img src="${file_url}" width="300%" style="max-height:600px;">` 
                 : `<p>Preview not available for this file type.</p>`
     );
 }
+
 
 
 

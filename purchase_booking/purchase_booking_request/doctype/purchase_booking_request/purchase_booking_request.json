@@ -38,8 +38,6 @@
   "busplacesectn",
   "column_break_nunz",
   "preview_html",
-  "column_break_vzxr",
-  "column_break_raec",
   "section_break_mlcn",
   "remark",
   "section_break_uhrq",
@@ -230,20 +228,12 @@
    "fieldname": "pan",
    "fieldtype": "Data",
    "label": "PAN"
-  },
-  {
-   "fieldname": "column_break_vzxr",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "column_break_raec",
-   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-13 15:09:56.253543",
+ "modified": "2025-08-13 16:02:59.558496",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
