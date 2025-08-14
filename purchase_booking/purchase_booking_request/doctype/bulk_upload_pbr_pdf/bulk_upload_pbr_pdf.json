@@ -5,10 +5,14 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "zip_file",
+  "company",
   "upload_status",
+  "is_proceed",
   "column_break_qewt",
+  "year",
   "log__errors",
+  "column_break_hcep",
+  "zip_file",
   "section_break_hfga",
   "upload_file"
  ],
@@ -16,6 +20,7 @@
   {
    "fieldname": "upload_status",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Upload Status",
    "read_only": 1
   },
@@ -36,19 +41,45 @@
   {
    "fieldname": "zip_file",
    "fieldtype": "Attach",
-   "label": "Zip File Upload"
+   "label": "Zip File Upload",
+   "reqd": 1
   },
   {
    "fieldname": "upload_file",
    "fieldtype": "Table",
    "label": "Upload File",
    "options": "Upload Folder"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_hcep",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_proceed",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Is Proceed"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-24 17:17:24.405305",
+ "modified": "2025-08-14 19:54:20.634511",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Bulk Upload PBR PDF",

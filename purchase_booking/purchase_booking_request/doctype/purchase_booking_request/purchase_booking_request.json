@@ -1,13 +1,23 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:{custom_abbr}-2025-26-{vendor_name}-{invoice_no}",
+ "autoname": "format:{custom_abbr}-{year}-{######}",
  "creation": "2025-07-22 19:08:55.445420",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "section_break_qg9e",
+  "year",
+  "column_break_moxv",
   "upload_file",
+  "column_break_rlsf",
+  "column_break_sxji",
+  "sap_id_section",
+  "company",
+  "column_break_eopa",
+  "document_number",
+  "column_break_pjgo",
+  "column_break_wnsj",
   "section_break_quqr",
   "vendor_id",
   "gstin__uin",
@@ -19,11 +29,8 @@
   "pan",
   "column_break_rbmp",
   "email_acc",
-  "sap_id_section",
-  "company",
-  "column_break_eopa",
-  "document_number",
   "section_break_zukl",
+  "column_break_gepy",
   "invoice_no",
   "invoice_date",
   "company_code",
@@ -169,8 +176,11 @@
   {
    "fieldname": "company",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Company",
-   "options": "Company"
+   "options": "Company",
+   "reqd": 1
   },
   {
    "fetch_from": "company.abbr",
@@ -226,8 +236,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Invoice No",
-   "reqd": 1
+   "label": "Invoice No"
   },
   {
    "fieldname": "file_preview_tab",
@@ -243,23 +252,58 @@
    "fetch_from": "vendor_id.supplier_name",
    "fieldname": "vendor_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Vendor Name"
   },
   {
    "fieldname": "vendor_id",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Vendor ID",
    "options": "Supplier"
   },
   {
    "fieldname": "column_break_rbmp",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_moxv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Link",
+   "label": "Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rlsf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_sxji",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_pjgo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wnsj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_gepy",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-14 12:48:36.191041",
+ "modified": "2025-08-14 16:57:52.783675",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",

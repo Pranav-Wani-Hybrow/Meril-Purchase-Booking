@@ -31,7 +31,7 @@ frappe.ui.form.on('Bulk Upload PBR PDF', {
     refresh: function(frm) {
         frm.clear_custom_buttons();
 
-        if (frm.doc.zip_file && frm.doc.upload_file && frm.doc.upload_file.length > 0) {
+        if (frm.doc.is_proceed === 0 && frm.doc.zip_file && frm.doc.upload_file && frm.doc.upload_file.length > 0 && frm.doc.company && frm.doc.year) {
             frm.add_custom_button('Proceed', () => {
                 frappe.call({
                     method: 'purchase_booking.api.bulk_upload_pbr_pdf.create_pbr_entries',
@@ -40,12 +40,13 @@ frappe.ui.form.on('Bulk Upload PBR PDF', {
                     },
                     callback: function(r) {
                         if (r.message === "success") {
-                            frappe.msgprint("Purchase Booking Request entries created.");
-                            frm.reload_doc();
-                        } else {
-                            frappe.msgprint(r.message || "Something went wrong.");
-                        }
+                            frm.reload_doc().then(() => {
+                            frappe.msgprint("Purchase Booking Entries created successfully.");
+                        });
+                    } else {
+                        frappe.msgprint(r.message || "Something went wrong.");
                     }
+                }
                 });
             });
         }
