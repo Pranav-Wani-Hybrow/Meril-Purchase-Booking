@@ -111,30 +111,87 @@ frappe.ui.form.on("Purchase Booking Request", {
         }
     },
     upload_file: function(frm) {
-        frm.refresh();
         if (frm.doc.upload_file) show_preview(frm);
     },
+
+    posting_date: function(frm) {
+        if (frm.doc.posting_date) {
+            frm.set_value('period', calculatePeriod(frm.doc.posting_date));
+        }
+    },
+
     onload: function(frm) {
+        // Show preview if file exists
         if (frm.doc.upload_file) show_preview(frm);
+
+        // Set period if posting date exists
+        if (frm.doc.posting_date) {
+            frm.set_value('period', calculatePeriod(frm.doc.posting_date));
+        }
     }
 });
 
+
+function calculatePeriod(postingDateStr) {
+    const postingDate = new Date(postingDateStr);
+    const month = postingDate.getMonth(); // JS months are 0-based
+    let period;
+
+    if (month >= 4) {
+        period = month - 4 + 1;
+    } else {
+        period = month + 8;
+    }
+
+    return period;
+}
+
+// use this function if you want single preview only 
+
+// function show_preview(frm) {
+//     const file_url = frm.doc.upload_file;
+//     if (!file_url) {
+//         frm.fields_dict.preview_html.$wrapper.html('');
+//         return;
+//     }
+
+//     const lower_url = file_url.toLowerCase();
+//     frm.fields_dict.preview_html.$wrapper.html(
+//         lower_url.endsWith('.pdf') 
+//             ? `<iframe src="${file_url}" width="100%" height="700px" style="border:none;"></iframe>` 
+//             : lower_url.match(/\.(jpg|jpeg|png|gif|webp)$/) 
+//                 ? `<img src="${file_url}" width="100%" style="max-height:600px;">` 
+//                 : `<p>Preview not available for this file type.</p>`
+//     );
+// }
+
+// this is used for duplicate preview 
+
 function show_preview(frm) {
     const file_url = frm.doc.upload_file;
+
     if (!file_url) {
         frm.fields_dict.preview_html.$wrapper.html('');
+        frm.fields_dict.custom_file_preview.$wrapper.html('');
         return;
     }
 
     const lower_url = file_url.toLowerCase();
-    frm.fields_dict.preview_html.$wrapper.html(
-        lower_url.endsWith('.pdf') 
-            ? `<iframe src="${file_url}" width="100%" height="700px" style="border:none;"></iframe>` 
-            : lower_url.match(/\.(jpg|jpeg|png|gif|webp)$/) 
-                ? `<img src="${file_url}" width="100%" style="max-height:600px;">` 
-                : `<p>Preview not available for this file type.</p>`
-    );
+    let htmlContent;
+
+    if (lower_url.endsWith('.pdf')) {
+        htmlContent = `<iframe src="${file_url}" width="100%" height="700px" style="border:none;"></iframe>`;
+    } else if (/\.(jpg|jpeg|png|gif|webp)$/.test(lower_url)) {
+        htmlContent = `<img src="${file_url}" width="100%" style="max-height:600px;">`;
+    } else {
+        htmlContent = `<p>Preview not available for this file type.</p>`;
+    }
+
+    // Set HTML for both fields
+    frm.fields_dict.preview_html.$wrapper.html(htmlContent);
+    frm.fields_dict.custom_file_preview.$wrapper.html(htmlContent);
 }
+
 
 
 

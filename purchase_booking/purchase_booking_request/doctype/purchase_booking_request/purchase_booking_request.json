@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:{custom_abbr}-2025-26-{#######}",
+ "autoname": "format:{custom_abbr}-2025-26-{vendor_name}-{invoice_no}",
  "creation": "2025-07-22 19:08:55.445420",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -9,21 +9,20 @@
   "section_break_qg9e",
   "upload_file",
   "section_break_quqr",
-  "vendor_code",
+  "vendor_name",
   "gstin__uin",
   "column_break_ohka",
-  "vendor_name",
+  "mobile_number",
   "gst_category",
   "column_break_whii",
-  "mobile_number",
-  "pan",
-  "column_break_ogre",
   "email_acc",
+  "pan",
   "sap_id_section",
   "company",
   "column_break_eopa",
   "document_number",
   "section_break_zukl",
+  "invoice_no",
   "invoice_date",
   "company_code",
   "posting_date",
@@ -41,7 +40,9 @@
   "section_break_mlcn",
   "remark",
   "section_break_uhrq",
-  "purchase_booking_tax_details"
+  "purchase_booking_tax_details",
+  "file_preview_tab",
+  "custom_file_preview"
  ],
  "fields": [
   {
@@ -56,8 +57,7 @@
   {
    "fieldname": "preview_html",
    "fieldtype": "HTML",
-   "label": "File Preview",
-   "max_height": "1000rem"
+   "label": "File Preview"
   },
   {
    "fieldname": "section_break_zukl",
@@ -66,17 +66,20 @@
   {
    "fieldname": "sgl_ind",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "SGL Ind"
   },
   {
    "fieldname": "document_type",
    "fieldtype": "Select",
+   "hidden": 1,
    "label": "Document Type",
    "options": "\nVendor Invoice\nTax Invoice"
   },
   {
    "fieldname": "tax_amount",
    "fieldtype": "Currency",
+   "hidden": 1,
    "label": "Tax Amount"
   },
   {
@@ -97,11 +100,13 @@
   {
    "fieldname": "cross_cc_no",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Cross CC No."
   },
   {
    "fieldname": "busplacesectn",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Bus.place/sectn"
   },
   {
@@ -132,6 +137,7 @@
    "allow_bulk_edit": 1,
    "fieldname": "purchase_booking_tax_details",
    "fieldtype": "Table",
+   "hidden": 1,
    "label": "Purchase Booking Tax Details",
    "options": "Tax Details"
   },
@@ -151,12 +157,6 @@
    "fieldname": "remark",
    "fieldtype": "Small Text",
    "label": "Remark"
-  },
-  {
-   "fetch_from": "vendor_code.supplier_name",
-   "fieldname": "vendor_name",
-   "fieldtype": "Data",
-   "label": "Vendor Name"
   },
   {
    "depends_on": "eval:doc.workflow_state==\"Proceed For Booking\" || doc.workflow_state==\"Booked\" || doc.workflow_state==\"Booking Approved\"",
@@ -182,12 +182,6 @@
    "label": "Vendor Details"
   },
   {
-   "fieldname": "vendor_code",
-   "fieldtype": "Link",
-   "label": "Vendor Code",
-   "options": "Supplier"
-  },
-  {
    "fieldname": "column_break_ohka",
    "fieldtype": "Column Break"
   },
@@ -196,44 +190,64 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "column_break_ogre",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fetch_from": "vendor_code.mobile_no",
+   "fetch_from": "vendor_name.mobile_no",
    "fieldname": "mobile_number",
    "fieldtype": "Data",
    "label": "Mobile Number"
   },
   {
-   "fetch_from": "vendor_code.email_id",
+   "fetch_from": "vendor_name.email_id",
    "fieldname": "email_acc",
    "fieldtype": "Data",
    "label": "Email Acc"
   },
   {
-   "fetch_from": "vendor_code.custom_gstin__uin",
+   "fetch_from": "vendor_name.custom_gstin__uin",
    "fieldname": "gstin__uin",
    "fieldtype": "Data",
    "label": "GSTIN / UIN"
   },
   {
-   "fetch_from": "vendor_code.custom_gst_category",
+   "fetch_from": "vendor_name.custom_gst_category",
    "fieldname": "gst_category",
    "fieldtype": "Data",
    "label": "GST Category"
   },
   {
-   "fetch_from": "vendor_code.custom_pan",
+   "fetch_from": "vendor_name.custom_pan",
    "fieldname": "pan",
    "fieldtype": "Data",
    "label": "PAN"
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Invoice No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "file_preview_tab",
+   "fieldtype": "Tab Break",
+   "label": "File Preview"
+  },
+  {
+   "fieldname": "custom_file_preview",
+   "fieldtype": "HTML",
+   "label": "File Preview"
+  },
+  {
+   "fieldname": "vendor_name",
+   "fieldtype": "Link",
+   "label": "Vendor Name",
+   "options": "Supplier"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-13 16:02:59.558496",
+ "modified": "2025-08-14 11:32:26.453383",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",

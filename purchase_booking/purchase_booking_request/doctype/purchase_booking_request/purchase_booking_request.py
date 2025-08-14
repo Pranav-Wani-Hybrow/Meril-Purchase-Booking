@@ -42,6 +42,15 @@ class PurchaseBookingRequest(Document):
                     file_doc.file_name = new_name
                     file_doc.save(ignore_permissions=True)
 
+    # def before_save(self):
+    #     if self.workflow_state == "Proceed For Booking":
+    #         new_name = f"{self.custom_abbr}-2025-26-{self.vendor_name}-{self.invoice_no}"
+            
+    #         if self.name != new_name:
+    #             frappe.rename_doc(self.doctype, self.name, new_name, force=True)
+
+
+
     def auto_assign_booker(self):
         # Avoid duplicate ToDo
         existing_todo = frappe.get_all("ToDo", filters={
