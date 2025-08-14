@@ -9,14 +9,16 @@
   "section_break_qg9e",
   "upload_file",
   "section_break_quqr",
-  "vendor_name",
+  "vendor_id",
   "gstin__uin",
   "column_break_ohka",
-  "mobile_number",
+  "vendor_name",
   "gst_category",
   "column_break_whii",
-  "email_acc",
+  "mobile_number",
   "pan",
+  "column_break_rbmp",
+  "email_acc",
   "sap_id_section",
   "company",
   "column_break_eopa",
@@ -190,31 +192,31 @@
    "fieldtype": "Column Break"
   },
   {
-   "fetch_from": "vendor_name.mobile_no",
+   "fetch_from": "vendor_id.mobile_no",
    "fieldname": "mobile_number",
    "fieldtype": "Data",
    "label": "Mobile Number"
   },
   {
-   "fetch_from": "vendor_name.email_id",
+   "fetch_from": "vendor_id.email_id",
    "fieldname": "email_acc",
    "fieldtype": "Data",
    "label": "Email Acc"
   },
   {
-   "fetch_from": "vendor_name.custom_gstin__uin",
+   "fetch_from": "vendor_id.custom_gstin__uin",
    "fieldname": "gstin__uin",
    "fieldtype": "Data",
    "label": "GSTIN / UIN"
   },
   {
-   "fetch_from": "vendor_name.custom_gst_category",
+   "fetch_from": "vendor_id.custom_gst_category",
    "fieldname": "gst_category",
    "fieldtype": "Data",
    "label": "GST Category"
   },
   {
-   "fetch_from": "vendor_name.custom_pan",
+   "fetch_from": "vendor_id.custom_pan",
    "fieldname": "pan",
    "fieldtype": "Data",
    "label": "PAN"
@@ -238,16 +240,26 @@
    "label": "File Preview"
   },
   {
+   "fetch_from": "vendor_id.supplier_name",
    "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor Name"
+  },
+  {
+   "fieldname": "vendor_id",
    "fieldtype": "Link",
-   "label": "Vendor Name",
+   "label": "Vendor ID",
    "options": "Supplier"
+  },
+  {
+   "fieldname": "column_break_rbmp",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-08-14 11:32:26.453383",
+ "modified": "2025-08-14 12:48:36.191041",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
