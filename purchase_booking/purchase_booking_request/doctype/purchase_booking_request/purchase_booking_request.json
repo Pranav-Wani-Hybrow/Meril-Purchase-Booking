@@ -7,15 +7,15 @@
  "engine": "InnoDB",
  "field_order": [
   "section_break_qg9e",
-  "year",
+  "company",
   "column_break_moxv",
-  "upload_file",
+  "year",
   "column_break_rlsf",
+  "upload_file",
   "column_break_sxji",
   "sap_id_section",
-  "company",
-  "column_break_eopa",
   "document_number",
+  "column_break_eopa",
   "column_break_pjgo",
   "column_break_wnsj",
   "section_break_quqr",
@@ -50,8 +50,11 @@
   "remark",
   "section_break_uhrq",
   "purchase_booking_tax_details",
+  "section_break_shev",
+  "purchase_booking_query",
   "file_preview_tab",
-  "custom_file_preview"
+  "custom_file_preview",
+  "amended_from"
  ],
  "fields": [
   {
@@ -119,9 +122,11 @@
    "label": "Bus.place/sectn"
   },
   {
+   "fetch_from": "company.custom_company_code",
    "fieldname": "company_code",
    "fieldtype": "Data",
-   "label": "Company Code"
+   "label": "Company Code",
+   "read_only": 1
   },
   {
    "fieldname": "posting_date",
@@ -152,7 +157,8 @@
   },
   {
    "fieldname": "sap_id_section",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Document Number"
   },
   {
    "fieldname": "column_break_eopa",
@@ -186,7 +192,8 @@
    "fetch_from": "company.abbr",
    "fieldname": "custom_abbr",
    "fieldtype": "Data",
-   "label": "Abbr"
+   "label": "Abbr",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_quqr",
@@ -298,13 +305,34 @@
   {
    "fieldname": "column_break_gepy",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_shev",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purchase_booking_query",
+   "fieldtype": "Table",
+   "label": "Purchase Booking Query",
+   "options": "Purchase Booking Query"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Purchase Booking Request",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
  "links": [],
- "modified": "2025-08-14 16:57:52.783675",
- "modified_by": "Administrator",
+ "modified": "2025-08-19 16:44:44.411458",
+ "modified_by": "honey.sharma@merillife.com",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
  "naming_rule": "Expression",

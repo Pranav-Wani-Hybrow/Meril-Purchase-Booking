@@ -29,20 +29,20 @@ def get_document_data(docname):
 		
 		doc = frappe.get_doc("Purchase Booking Request", docname)
 		data = {
-			"vendor_name": doc.vendor_name,
+			"vendor_id": doc.vendor_id,
 			"invoice_no": doc.invoice_no,
 			"invoice_date": doc.invoice_date,
 			"company": doc.company,
 			"posting_date": doc.posting_date,
 			"reference": doc.reference,
-			"period": doc.period,
+			# "period": doc.period,
 			"amount": doc.amount,
-			"tax_amount": doc.tax_amount,
+			# "tax_amount": doc.tax_amount,
 			"remark": doc.remark,
-			"purchase_booking_tax_details": [
-				{"tax_account": row.tax_account, "amount": row.amount}
-				for row in doc.get("purchase_booking_tax_details", [])
-			],
+			# "purchase_booking_tax_details": [
+			# 	{"tax_account": row.tax_account, "amount": row.amount}
+			# 	for row in doc.get("purchase_booking_tax_details", [])
+			# ],
 			"modified": doc.modified
 		}
 		return {"status": "success", "data": data}
@@ -144,7 +144,9 @@ def set_extracted_json_internal(docname, data):
 					date_updates[date_field] = converted_date
 
 		company_mapping = {
-			"Meril Life Science India Pvt.Ltd.": "Meril Life Science Pvt Ltd",
+			"Meril Life Science India Pvt.Ltd.": "Meril Life Sciences India Pvt. Ltd.",
+			"Meril Life Science India Private Limited" : "Meril Life Sciences India Pvt. Ltd.",
+			"Meril Life Science Private Limited" : "Meril Life Sciences Pvt. Ltd.",
 			"Meril": "Meril Life Science Pvt Ltd"
 		}
 		company_value = ""
@@ -155,15 +157,15 @@ def set_extracted_json_internal(docname, data):
 				company_value = mapped_company
 
 		field_mapping = {
-			"vendor_name": "vendor_name",
+			"vendor_id": "vendor_id",
 			"invoice_no": "invoice_no",
 			"invoice_date": "invoice_date",
 			"company": "company",
 			"posting_date": "posting_date",
 			"reference": "reference",
-			"period": "period",
+			# "period": "period",
 			"amount": "amount",
-			"tax_amount": "tax_amount",
+			# "tax_amount": "tax_amount",
 			"remark": "remark"
 		}
 
@@ -182,19 +184,19 @@ def set_extracted_json_internal(docname, data):
 		for field, value in updates.items():
 			frappe.db.set_value("Purchase Booking Request", docname, field, value)
 
-		if "tax_details" in data and meta.has_field("purchase_booking_tax_details"):
-			frappe.db.delete("Tax Details", {"parent": docname})
-			for row in data["tax_details"]:
-				if all(k in row for k in ["tax_account", "amount"]):
-					tax_doc = frappe.get_doc({
-						"doctype": "Tax Details",
-						"parent": docname,
-						"parenttype": "Purchase Booking Request",
-						"parentfield": "purchase_booking_tax_details",
-						"tax_account": row.get("tax_account"),
-						"amount": row.get("amount")
-					})
-					tax_doc.insert(ignore_permissions=True)
+		# if "tax_details" in data and meta.has_field("purchase_booking_tax_details"):
+		# 	frappe.db.delete("Tax Details", {"parent": docname})
+		# 	for row in data["tax_details"]:
+		# 		if all(k in row for k in ["tax_account", "amount"]):
+		# 			tax_doc = frappe.get_doc({
+		# 				"doctype": "Tax Details",
+		# 				"parent": docname,
+		# 				"parenttype": "Purchase Booking Request",
+		# 				"parentfield": "purchase_booking_tax_details",
+		# 				"tax_account": row.get("tax_account"),
+		# 				"amount": row.get("amount")
+		# 			})
+		# 			tax_doc.insert(ignore_permissions=True)
 
 		frappe.db.commit()
 		return {"status": "success", "message": f"Document {docname} updated successfully"}

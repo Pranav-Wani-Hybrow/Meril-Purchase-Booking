@@ -8,9 +8,6 @@ class PurchaseBookingRequest(Document):
     def validate(self):
         old_doc = self.get_doc_before_save()
         previous_state = old_doc.workflow_state if old_doc else None
-        
-        # if not self.company:
-        #     frappe.throw("Please select a Company")
 
         if self.workflow_state == "Booked": 
             if not self.document_number:
@@ -24,6 +21,9 @@ class PurchaseBookingRequest(Document):
                 self.auto_assign_approver()
 
             if self.workflow_state == "Booking Approved":
+                unresolved = [q for q in self.purchase_booking_query if q.status == "Open"]
+                if unresolved:
+                    frappe.throw("Cannot approve booking until all queries are resolved.")
                 self.close_related_todos()
                 if self.upload_file:
                     file_record = frappe.get_all(
@@ -41,15 +41,6 @@ class PurchaseBookingRequest(Document):
                     file_doc = frappe.get_doc("File", new_name)
                     file_doc.file_name = new_name
                     file_doc.save(ignore_permissions=True)
-
-    # def before_save(self):
-    #     if self.workflow_state == "Proceed For Booking":
-    #         new_name = f"{self.custom_abbr}-2025-26-{self.vendor_name}-{self.invoice_no}"
-            
-    #         if self.name != new_name:
-    #             frappe.rename_doc(self.doctype, self.name, new_name, force=True)
-
-
 
     def auto_assign_booker(self):
         # Avoid duplicate ToDo
@@ -159,3 +150,71 @@ def create_todo_for_user(doctype, name, assign_to, description):
     todo.insert(ignore_permissions=True)
     frappe.db.commit()
     frappe.msgprint(f"ToDo created and assigned to {assign_to} successfully.")
+
+
+
+# This is query part to raise the query between booker and approver
+@frappe.whitelist()
+def raise_query(docname, query_text):
+    doc = frappe.get_doc("Purchase Booking Request", docname)
+
+    # Find the booker who handled this document (from ToDo)
+    booker_todo = frappe.get_all(
+        "ToDo",
+        filters={
+            "reference_type": "Purchase Booking Request",
+            "reference_name": doc.name,
+            "description": "Auto-assigned for booking"
+        },
+        fields=["allocated_to"],
+        limit=1
+    )
+
+    if not booker_todo:
+        frappe.throw("No booker found for this document")
+
+    booker = booker_todo[0].allocated_to
+
+    # Append query to child table
+    query = doc.append("purchase_booking_query", {
+        "query_text": query_text,
+        "raised_by": frappe.session.user,
+        "assigned_to": booker,
+        "status": "Open",
+        "raised_on": frappe.utils.now()
+    })
+
+    doc.save(ignore_permissions=True)
+
+    # Also create ToDo for the booker
+    create_todo_for_user(
+        doctype=doc.doctype,
+        name=doc.name,
+        assign_to=booker,
+        description=f"Query Raised: {query_text}"
+    )
+
+    frappe.msgprint(f"Query raised and assigned to {booker}")
+    return True
+
+
+@frappe.whitelist()
+def resolve_query(docname, query_idx):
+    doc = frappe.get_doc("Purchase Booking Request", docname)
+    query = doc.purchase_booking_query[int(query_idx)]
+    query.status = "Resolved"
+    query.resolved_on = frappe.utils.now()
+    doc.save(ignore_permissions=True)
+
+    # Close related ToDo
+    todos = frappe.get_all("ToDo", filters={
+        "reference_type": doc.doctype,
+        "reference_name": doc.name,
+        "description": ["like", f"%{query.query_text}%"],
+        "status": "Open"
+    }, fields=["name"])
+    for t in todos:
+        frappe.db.set_value("ToDo", t.name, "status", "Closed")
+
+    frappe.msgprint("Query marked as Resolved")
+    return True

@@ -109,7 +109,38 @@ frappe.ui.form.on("Purchase Booking Request", {
                 }, 500); // 500ms delay to allow progress bar to render
             }).addClass('btn-primary');
         }
+
+
+        // this is query regarding code for button and raise query
+            if (frm.doc.workflow_state === "Booked") {
+            frm.add_custom_button('Raise Query', function() {
+                frappe.prompt([
+                    {
+                        label: 'Query',
+                        fieldname: 'query_text',
+                        fieldtype: 'Small Text',
+                        reqd: 1
+                    }
+                ],
+                function(values) {
+                    frappe.call({ 
+                        method: "purchase_booking.purchase_booking_request.doctype.purchase_booking_request.purchase_booking_request.raise_query",
+                        args: {
+                            docname: frm.doc.name,
+                            query_text: values.query_text
+                        },
+                        callback: function() {
+                            frm.reload_doc();
+                        }
+                    });
+                }, 'Raise Query');
+            });
+        }
+
+
     },
+
+
     upload_file: function(frm) {
         if (frm.doc.upload_file) show_preview(frm);
     },
