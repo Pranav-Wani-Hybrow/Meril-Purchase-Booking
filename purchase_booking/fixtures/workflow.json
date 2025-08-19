@@ -4,7 +4,7 @@
   "doctype": "Workflow",
   "document_type": "Purchase Booking Request",
   "is_active": 1,
-  "modified": "2025-07-26 12:05:03.583479",
+  "modified": "2025-08-19 16:52:43.722601",
   "name": "Purchase Booking",
   "override_status": 0,
   "send_email_alert": 0,
@@ -60,7 +60,7 @@
    {
     "allow_edit": "Booking Approver",
     "avoid_status_override": 0,
-    "doc_status": "0",
+    "doc_status": "1",
     "is_optional_state": 0,
     "message": null,
     "next_action_email_template": null,
