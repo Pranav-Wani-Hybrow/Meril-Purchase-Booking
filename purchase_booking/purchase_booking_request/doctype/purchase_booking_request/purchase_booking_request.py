@@ -149,16 +149,16 @@ def create_todo_for_user(doctype, name, assign_to, description):
     })
     todo.insert(ignore_permissions=True)
     frappe.db.commit()
-    frappe.msgprint(f"ToDo created and assigned to {assign_to} successfully.")
+    frappe.msgprint(f"assigned to {assign_to} successfully.")
 
 
 
 # This is query part to raise the query between booker and approver
 @frappe.whitelist()
-def raise_query(docname, query_text):
+def raise_query(docname, query_text, related_field):
     doc = frappe.get_doc("Purchase Booking Request", docname)
 
-    # Find the booker who handled this document (from ToDo)
+    # Find the booker (same as before)
     booker_todo = frappe.get_all(
         "ToDo",
         filters={
@@ -169,15 +169,15 @@ def raise_query(docname, query_text):
         fields=["allocated_to"],
         limit=1
     )
-
     if not booker_todo:
         frappe.throw("No booker found for this document")
 
     booker = booker_todo[0].allocated_to
 
-    # Append query to child table
+    # Append query to child table with related field
     query = doc.append("purchase_booking_query", {
         "query_text": query_text,
+        "related_field": related_field,
         "raised_by": frappe.session.user,
         "assigned_to": booker,
         "status": "Open",
@@ -186,16 +186,17 @@ def raise_query(docname, query_text):
 
     doc.save(ignore_permissions=True)
 
-    # Also create ToDo for the booker
+    # Create ToDo for the booker
     create_todo_for_user(
         doctype=doc.doctype,
         name=doc.name,
         assign_to=booker,
-        description=f"Query Raised: {query_text}"
+        description=f"Query Raised on {related_field}: {query_text}"
     )
 
-    frappe.msgprint(f"Query raised and assigned to {booker}")
-    return True
+
+    # frappe.msgprint(f"Query raised and assigned to {booker}")
+    # return True
 
 
 @frappe.whitelist()

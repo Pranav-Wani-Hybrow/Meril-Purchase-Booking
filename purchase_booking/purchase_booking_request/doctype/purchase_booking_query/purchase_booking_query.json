@@ -13,7 +13,8 @@
   "status",
   "column_break_worp",
   "resolved_on",
-  "raised_on"
+  "raised_on",
+  "related_field"
  ],
  "fields": [
   {
@@ -63,13 +64,20 @@
    "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "Raised On"
+  },
+  {
+   "fieldname": "related_field",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Related Field",
+   "options": "\nDocument Number\nVendor ID\nVendor Name\nGSTIN/UIN\nGST Category\nInvoice No\nInvoice Date\nCompany Code\nPosting Date\nPeriod\nAmount\nTax Amount\nRemark\nEmail\nMobile Number\nPAN\nUpload File"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-08-19 14:54:03.688954",
+ "modified": "2025-08-20 11:03:43.657452",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Query",

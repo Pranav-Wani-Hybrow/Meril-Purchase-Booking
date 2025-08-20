@@ -112,31 +112,58 @@ frappe.ui.form.on("Purchase Booking Request", {
 
 
         // this is query regarding code for button and raise query
-            if (frm.doc.workflow_state === "Booked") {
-            frm.add_custom_button('Raise Query', function() {
-                frappe.prompt([
-                    {
-                        label: 'Query',
-                        fieldname: 'query_text',
-                        fieldtype: 'Small Text',
-                        reqd: 1
-                    }
-                ],
-                function(values) {
-                    frappe.call({ 
-                        method: "purchase_booking.purchase_booking_request.doctype.purchase_booking_request.purchase_booking_request.raise_query",
-                        args: {
-                            docname: frm.doc.name,
-                            query_text: values.query_text
-                        },
-                        callback: function() {
-                            frm.reload_doc();
-                        }
+           if (frm.doc.workflow_state === "Booked") {
+                if (frappe.user.has_role("Booking Approver")) {   // 🔹 Role check here
+                    frm.add_custom_button('Raise Query', function() {
+                        frappe.prompt([
+                            {
+                                label: 'Query',
+                                fieldname: 'query_text',
+                                fieldtype: 'Small Text',
+                                reqd: 1
+                            },
+                            {
+                                label: 'Related Field',
+                                fieldname: 'related_field',
+                                fieldtype: 'Select',
+                                options: [
+                                    "Document Number",
+                                    "Vendor ID",
+                                    "Vendor Name",
+                                    "GSTIN/UIN",
+                                    "GST Category",
+                                    "Invoice No",
+                                    "Invoice Date",
+                                    "Company Code",
+                                    "Posting Date",
+                                    "Period",
+                                    "Amount",
+                                    "Tax Amount",
+                                    "Remark",
+                                    "Email",
+                                    "Mobile Number",
+                                    "PAN",
+                                    "Upload File"
+                                ],
+                                reqd: 1
+                            }
+                        ],
+                        function(values) {
+                            frappe.call({ 
+                                method: "purchase_booking.purchase_booking_request.doctype.purchase_booking_request.purchase_booking_request.raise_query",
+                                args: {
+                                    docname: frm.doc.name,
+                                    query_text: values.query_text,
+                                    related_field: values.related_field
+                                },
+                                callback: function() {
+                                    frm.reload_doc();
+                                }
+                            });
+                        }, 'Raise Query');
                     });
-                }, 'Raise Query');
-            });
-        }
-
+                }
+            }
 
     },
 
