@@ -1,7 +1,6 @@
 import frappe
 from frappe.model.document import Document
 from datetime import datetime
-
 from frappe.utils import formatdate
 
 class PurchaseBookingRequest(Document):
@@ -197,7 +196,6 @@ def raise_query(docname, query_text, related_field):
 
     # frappe.msgprint(f"Query raised and assigned to {booker}")
     # return True
-
 
 @frappe.whitelist()
 def resolve_query(docname, query_idx):
