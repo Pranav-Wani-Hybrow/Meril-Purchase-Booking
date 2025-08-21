@@ -1,7 +1,3 @@
-# Copyright (c) 2025, hybrowlabs and contributors
-# For license information, please see license.txt
-
-# purchase_booking/purchase_booking/report/query_tracking/query_tracking.py
 import frappe
 
 def execute(filters=None):
@@ -20,8 +16,10 @@ def execute(filters=None):
         conditions += f" and pr.company = '{filters.get('company')}'"
     if filters.get("from_date") and filters.get("to_date"):
         conditions += f" and date(q.raised_on) between '{filters.get('from_date')}' and '{filters.get('to_date')}'"
-    if filters.get("status"):   # 👈 status filter
+    if filters.get("status"): 
         conditions += f" and q.status = '{filters.get('status')}'"
+    if filters.get("user"):
+        conditions += f" and q.assigned_to = '{filters.get('user')}'"
 
     data = frappe.db.sql(f"""
         SELECT

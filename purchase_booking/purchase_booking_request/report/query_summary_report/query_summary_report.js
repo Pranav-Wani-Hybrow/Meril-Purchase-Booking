@@ -3,11 +3,18 @@
 
 frappe.query_reports["Query Summary Report"] = {
 	"filters": [
-			 {
+		{
             "fieldname": "company",
             "label": __("Company"),
             "fieldtype": "Link",
             "options": "Company",
+            "reqd": 0
+        },
+        {
+            "fieldname": "user",
+            "label": __("User"),
+            "fieldtype": "Link",
+            "options": "User",
             "reqd": 0
         },
         {

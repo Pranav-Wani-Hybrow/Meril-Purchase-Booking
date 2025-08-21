@@ -165,6 +165,42 @@ frappe.ui.form.on("Purchase Booking Request", {
                 }
             }
 
+            if (frm.doc.workflow_state === "Booked") {
+                if (frappe.user.has_role("Booking User")) { 
+                    frm.add_custom_button(__('Resolve Query'), function() {
+                        let selected = frm.fields_dict["purchase_booking_query"].grid.get_selected();
+
+                        if (!selected.length) {
+                            frappe.msgprint("Please select query row first");
+                            return;
+                        }
+
+                        // get row details
+                        let row = frm.fields_dict["purchase_booking_query"].grid.grid_rows_by_docname[selected[0]].doc;
+
+                        // validation: only allow if status is Open
+                        if (row.status !== "Open") {
+                            frappe.msgprint("Please select an Open query only");
+                            return;
+                        }
+
+                        frappe.call({
+                            method: "purchase_booking.purchase_booking_request.doctype.purchase_booking_request.purchase_booking_request.resolve_query",
+                            args: {
+                                query_name: row.name   // pass row.name, not idx
+                            },
+                            callback: function(r) {
+                                if (!r.exc) {
+                                    frappe.msgprint("Query Resolved Successfully");
+                                    frm.reload_doc();
+                                }
+                            }
+                        });
+                    });
+                }
+            }
+
+
     },
 
 
@@ -249,6 +285,9 @@ function show_preview(frm) {
     frm.fields_dict.preview_html.$wrapper.html(htmlContent);
     frm.fields_dict.custom_file_preview.$wrapper.html(htmlContent);
 }
+
+
+
 
 
 

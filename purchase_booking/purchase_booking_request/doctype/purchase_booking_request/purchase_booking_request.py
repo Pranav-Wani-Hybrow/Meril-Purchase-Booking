@@ -136,6 +136,7 @@ class PurchaseBookingRequest(Document):
         for todo in todos:
             frappe.db.set_value("ToDo", todo.name, "status", "Closed")
 
+
 def create_todo_for_user(doctype, name, assign_to, description):
     todo = frappe.get_doc({
         "doctype": "ToDo",
@@ -198,22 +199,30 @@ def raise_query(docname, query_text, related_field):
     # return True
 
 @frappe.whitelist()
-def resolve_query(docname, query_idx):
-    doc = frappe.get_doc("Purchase Booking Request", docname)
-    query = doc.purchase_booking_query[int(query_idx)]
-    query.status = "Resolved"
-    query.resolved_on = frappe.utils.now()
-    doc.save(ignore_permissions=True)
+def resolve_query(query_name):
+    if not query_name:
+        frappe.throw("Query row is required")
 
-    # Close related ToDo
-    todos = frappe.get_all("ToDo", filters={
-        "reference_type": doc.doctype,
-        "reference_name": doc.name,
-        "description": ["like", f"%{query.query_text}%"],
-        "status": "Open"
-    }, fields=["name"])
+    # Update child row
+    frappe.db.set_value("Purchase Booking Query", query_name, {
+        "status": "Resolved",
+        "resolved_on": frappe.utils.now()
+    })
+
+    # Close related ToDos
+    query = frappe.get_doc("Purchase Booking Query", query_name)
+    todos = frappe.get_all(
+        "ToDo",
+        filters={
+            "reference_type": query.parenttype,
+            "reference_name": query.parent,
+            "description": ["like", f"%{query.query_text}%"],
+            "status": "Open"
+        },
+        fields=["name"]
+    )
     for t in todos:
         frappe.db.set_value("ToDo", t.name, "status", "Closed")
 
-    frappe.msgprint("Query marked as Resolved")
     return True
+
