@@ -217,19 +217,16 @@
    "label": "Email Acc"
   },
   {
-   "fetch_from": "vendor_id.custom_gstin__uin",
    "fieldname": "gstin__uin",
    "fieldtype": "Data",
    "label": "GSTIN / UIN"
   },
   {
-   "fetch_from": "vendor_id.custom_gst_category",
    "fieldname": "gst_category",
    "fieldtype": "Data",
    "label": "GST Category"
   },
   {
-   "fetch_from": "vendor_id.custom_pan",
    "fieldname": "pan",
    "fieldtype": "Data",
    "label": "PAN"
@@ -335,7 +332,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-08-21 14:51:04.236127",
+ "modified": "2025-08-25 18:46:33.830181",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",

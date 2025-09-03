@@ -57,12 +57,21 @@ class PurchaseBookingRequest(Document):
         filtered_users = []
         for user in users:
             if frappe.db.get_value('User', user['parent'], 'enabled') == 1:
-                user_company = frappe.db.get_value('User Permission', {
-                    'user': user['parent'],
-                    'allow': 'Company'
-                }, 'for_value')
-                if user_company == self.company:
-                    filtered_users.append(user['parent'])
+                # user_company = frappe.db.get_value('User Permission', {
+                #     'user': user['parent'],
+                #     'allow': 'Company'
+                # }, 'for_value')
+                # if user_company == self.company:
+                #     filtered_users.append(user['parent'])
+                user_companies = frappe.get_all(
+                    "User Permission",
+                    filters={"user": user["parent"], "allow": "Company"},
+                    pluck="for_value"
+                )
+
+                if not user_companies or self.company in user_companies:
+                    filtered_users.append(user["parent"])
+
 
         if not filtered_users:
             frappe.throw("No enabled 'Booking User' found for this company to assign")
@@ -98,12 +107,20 @@ class PurchaseBookingRequest(Document):
         filtered_users = []
         for user in users:
             if frappe.db.get_value('User', user['parent'], 'enabled') == 1:
-                user_company = frappe.db.get_value('User Permission', {
-                    'user': user['parent'],
-                    'allow': 'Company'
-                }, 'for_value')
-                if user_company == self.company:
-                    filtered_users.append(user['parent'])
+                # user_company = frappe.db.get_value('User Permission', {
+                #     'user': user['parent'],
+                #     'allow': 'Company'
+                # }, 'for_value')
+                # if user_company == self.company:
+                #     filtered_users.append(user['parent'])
+                user_companies = frappe.get_all(
+                    "User Permission",
+                    filters={"user": user["parent"], "allow": "Company"},
+                    pluck="for_value"
+                )
+
+                if not user_companies or self.company in user_companies:
+                    filtered_users.append(user["parent"])
 
         if not filtered_users:
             frappe.throw("No enabled 'Booking Approver' found for this company to assign")
