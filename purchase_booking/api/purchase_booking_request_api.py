@@ -29,10 +29,10 @@ def get_document_data(docname):
 		
 		doc = frappe.get_doc("Purchase Booking Request", docname)
 		data = {
-			"vendor_id": doc.vendor_id,
+			# "vendor_id": doc.vendor_id,
 			"invoice_no": doc.invoice_no,
 			"invoice_date": doc.invoice_date,
-			"company": doc.company,
+			# "company": doc.company,
 			"posting_date": doc.posting_date,
 			"reference": doc.reference,
 			# "period": doc.period,
@@ -143,25 +143,25 @@ def set_extracted_json_internal(docname, data):
 				if converted_date:
 					date_updates[date_field] = converted_date
 
-		company_mapping = {
-			"Meril Life Science India Pvt.Ltd.": "Meril Life Sciences India Pvt. Ltd.",
-			"Meril Life Science India Private Limited" : "Meril Life Sciences India Pvt. Ltd.",
-			"Meril Life Science Private Limited" : "Meril Life Sciences Pvt. Ltd.",
-			"Meril": "Meril Life Science Pvt Ltd"
-		}
-		company_value = ""
-		if "company" in data:
-			original = data["company"]
-			mapped_company = company_mapping.get(original, original)
-			if frappe.db.exists("Company", mapped_company):
-				company_value = mapped_company
+		# company_mapping = {
+		# 	"Meril Life Science India Pvt.Ltd.": "Meril Life Sciences India Pvt. Ltd.",
+		# 	"Meril Life Science India Private Limited" : "Meril Life Sciences India Pvt. Ltd.",
+		# 	"Meril Life Science Private Limited" : "Meril Life Sciences Pvt. Ltd.",
+		# 	"Meril": "Meril Life Science Pvt Ltd"
+		# }
+		# company_value = ""
+		# if "company" in data:
+		# 	original = data["company"]
+		# 	mapped_company = company_mapping.get(original, original)
+		# 	if frappe.db.exists("Company", mapped_company):
+		# 		company_value = mapped_company
 
 		field_mapping = {
-			"vendor_id": "vendor_id",
+			# "vendor_id": "vendor_id",
 			"invoice_no": "invoice_no",
 			"invoice_date": "invoice_date",
-			"company": "company",
-			"posting_date": "posting_date",
+			# "company": "company",
+			# "posting_date": "posting_date",
 			"reference": "reference",
 			# "period": "period",
 			"amount": "amount",
@@ -173,9 +173,9 @@ def set_extracted_json_internal(docname, data):
 		for api_field, doctype_field in field_mapping.items():
 			if data.get(api_field) is not None and data.get(api_field) != "" and meta.has_field(doctype_field):
 				value = data.get(api_field, "")
-				if api_field == "company":
-					updates[doctype_field] = company_value
-				elif api_field in ["invoice_date", "posting_date"]:
+				# if api_field == "company":
+				# 	updates[doctype_field] = company_value
+				if api_field in ["invoice_date", "posting_date"]:
 					if api_field in date_updates:
 						updates[doctype_field] = date_updates[api_field]
 				else:

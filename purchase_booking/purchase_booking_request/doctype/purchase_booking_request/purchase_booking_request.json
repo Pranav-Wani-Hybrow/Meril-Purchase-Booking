@@ -36,15 +36,12 @@
   "invoice_date",
   "company_code",
   "posting_date",
-  "cross_cc_no",
   "reference",
   "period",
+  "tax_amount",
   "amount",
-  "sgl_ind",
   "document_type",
   "custom_abbr",
-  "tax_amount",
-  "busplacesectn",
   "remark",
   "column_break_nunz",
   "preview_html",
@@ -76,12 +73,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "sgl_ind",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "SGL Ind"
-  },
-  {
    "fieldname": "document_type",
    "fieldtype": "Select",
    "hidden": 1,
@@ -110,18 +101,6 @@
    "label": "Reference"
   },
   {
-   "fieldname": "cross_cc_no",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Cross CC No."
-  },
-  {
-   "fieldname": "busplacesectn",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Bus.place/sectn"
-  },
-  {
    "fetch_from": "company.custom_company_code",
    "fieldname": "company_code",
    "fieldtype": "Data",
@@ -129,6 +108,7 @@
    "read_only": 1
   },
   {
+   "default": "Today",
    "fieldname": "posting_date",
    "fieldtype": "Date",
    "label": "Posting Date"
@@ -141,7 +121,7 @@
   {
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "Amount"
+   "label": "Total Amount"
   },
   {
    "fieldname": "section_break_uhrq",
@@ -332,7 +312,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-08-25 18:46:33.830181",
+ "modified": "2025-09-16 15:06:28.259330",
  "modified_by": "Administrator",
  "module": "Purchase Booking Request",
  "name": "Purchase Booking Request",
