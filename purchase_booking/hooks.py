@@ -154,7 +154,7 @@ doc_events = {
     }
 }
 
-fixtures = ["Workflow"]
+fixtures = ["Workflow", "Custom Field"]
 
 
 # Scheduled Tasks
